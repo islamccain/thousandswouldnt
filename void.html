@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>The Void | Thousands Wouldn't</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
@@ -16,10 +16,15 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      height: 100%;
+    }
+
     body {
       background: #000;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -30,10 +35,7 @@
 
     #video-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       z-index: 0;
     }
 
@@ -48,7 +50,7 @@
       z-index: 10;
       width: 100%;
       max-width: 420px;
-      padding: 0 24px 48px;
+      padding: 0 max(24px, env(safe-area-inset-right, 0px)) max(48px, calc(env(safe-area-inset-bottom, 0px) + 24px)) max(24px, env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -138,8 +140,8 @@
     /* ── Hamburger button ── */
     #menu-btn {
       position: fixed;
-      top: 16px;
-      left: 16px;
+      top: max(16px, env(safe-area-inset-top, 0px));
+      left: max(16px, env(safe-area-inset-left, 0px));
       z-index: 50;
       background: rgba(0, 0, 0, 0.32);
       backdrop-filter: blur(10px);
